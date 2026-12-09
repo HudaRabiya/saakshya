@@ -292,3 +292,37 @@ footer {
   .hash, .warning { color: #000000; }
   footer { color: #000000; border: none; }
 }
+
+#help { max-width: 700px; margin: 40px auto; padding: 0 16px; }
+#help summary { list-style: none; cursor: pointer; }
+#help summary::-webkit-details-marker { display: none; }
+
+.help-main { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.help-main > summary {
+  display: block; text-align: center; padding: 16px;
+  background: #b00020; color: #fff; font-size: 1.2rem; font-weight: bold;
+  border-radius: 12px;
+}
+.help-main[open] > summary { border-radius: 12px 12px 0 0; }
+
+.help-part { margin: 12px; border: 1px solid #f3c1c1; border-radius: 10px; }
+.help-part > summary {
+  padding: 12px 16px; font-weight: bold; color: #b00020;
+  background: #fff5f5; border-radius: 10px;
+}
+.help-part > summary::after { content: "▼"; float: right; }
+.help-part[open] > summary::after { content: "▲"; }
+
+.help-grid {
+  display: grid; gap: 10px; padding: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.help-grid a {
+  display: block; padding: 12px; text-align: center;
+  background: #fde8e8; border-radius: 8px;
+  color: #333; text-decoration: none; font-size: 0.9rem;
+}
+.help-grid a b { display: block; font-size: 1.1rem; color: #b00020; margin-bottom: 4px; }
+.help-grid a:hover { background: #f9d0d0; }
+
+.help-note { margin: 0 12px 12px; font-size: 0.9rem; color: #333; }
