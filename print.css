@@ -1,0 +1,6 @@
+/* print.css - only used when printing */
+@page { margin: 15mm; }
+body { font-size: 11pt; }
+.disclaimer { page-break-inside: avoid; margin: 0 0 12px; }
+.file-item { page-break-inside: avoid; }
+#report-section h2 { margin-bottom: 6px; }
