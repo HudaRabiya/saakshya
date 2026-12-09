@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saakshyaa – Evidence Organiser</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <header>
+    <h1>Saakshyaa</h1>
+    <p>Your Evidence. Your Privacy. Your Voice.</p>
+  </header>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.
+  </div>
+
+  <main>
+    <section id="files-section">
+      <h2>1. Add your files</h2>
+      <input type="file" id="file-input" multiple>
+      <div id="file-list"></div>
+    </section>
+
+    <section id="form-section">
+      <h2>2. What happened?</h2>
+      <label>What happened<textarea id="what"></textarea></label>
+      <label>When did you first notice it?<input type="text" id="when"></label>
+      <label>Platform (e.g. Instagram)<input type="text" id="platform"></label>
+      <label>Usernames or links<textarea id="links"></textarea></label>
+      <button id="make-report">Make Evidence Report</button>
+    </section>
+
+    <section id="report-section">
+      <h2>3. Evidence Report</h2>
+      <div id="report"></div>
+      <button id="print-btn">Print / Save as PDF</button>
+    </section>
+
+    <section id="complaint-section">
+      <h2>4. Complaint Draft</h2>
+      <textarea id="complaint" rows="10"></textarea>
+      <button id="copy-btn">Copy Draft</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Generated at (device clock, not verified). Not legal advice.</p>
+  </footer>
+
+  <script src="hash.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
