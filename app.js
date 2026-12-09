@@ -1,3 +1,4 @@
+
 // app.js - makes the buttons work. Everything stays on this device.
 
 let fileResults = [];
@@ -106,4 +107,14 @@ document.getElementById("copy-btn").addEventListener("click", function () {
   navigator.clipboard.writeText(complaintBox.value).then(function () {
     alert("Complaint draft copied!");
   });
+});
+
+// Quick Exit: hide this page fast and clear what was typed
+function quickExit() {
+  document.body.textContent = "";
+  window.location.replace("https://www.google.com");
+}
+document.getElementById("quick-exit").addEventListener("click", quickExit);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") quickExit();
 });
