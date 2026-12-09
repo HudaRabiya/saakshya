@@ -1,46 +1,102 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saakshyaa – Evidence Organiser</title>
+  <title>Sakshya – Evidence Organiser</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
-  <header>
-    <h1>Saakshyaa</h1>
-    <p>Your Evidence. Your Privacy. Your Voice.</p>
+  <header class="hero">
+    <div class="hero-shield" aria-hidden="true">🛡️</div>
+    <p class="hero-kicker">Cyber Safety · Evidence Organiser</p>
+    <h1>Sakshya</h1>
+    <p class="tagline">Your Evidence. Your Privacy. Your Voice.</p>
+    <ul class="badges">
+      <li>🔒 Nothing is uploaded</li>
+      <li>🛡️ No login, no account</li>
+      <li>💻 Works only on your device</li>
+    </ul>
   </header>
 
   <div class="disclaimer">
-    <strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.
+    <p class="disclaimer-title">⚠️ Please read first</p>
+    <p><strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.</p>
+    <p>Times shown are from your device clock and are not verified.</p>
+  </div>
+
+  <div class="comfort">
+    <p class="comfort-big">Take a deep breath. You are not alone, and this is not your fault.</p>
+    <p>Whatever happened, you did nothing wrong by being online. We will go one small step at a time.</p>
+    <p>You can stop, take a break, and come back whenever you want. There is no rush.</p>
+    <p>If you are in danger right now, please contact your local emergency services or someone you trust first.</p>
   </div>
 
   <main>
     <section id="files-section">
       <h2>1. Add your files</h2>
+      <ul class="care">
+        <li>Add screenshots, photos, chats, emails or videos that show what happened.</li>
+        <li>Your files stay on this device. Nothing is sent anywhere.</li>
+        <li>Please keep the original files too. Do not delete them, even if they are painful to see.</li>
+        <li>If looking at them feels too heavy, ask someone you trust to sit with you.</li>
+        <li>For each file we make a "fingerprint" (SHA-256) so you can check later if the file was changed.</li>
+      </ul>
       <input type="file" id="file-input" multiple>
       <div id="file-list"></div>
     </section>
 
     <section id="form-section">
       <h2>2. What happened?</h2>
-      <label>What happened<textarea id="what"></textarea></label>
-      <label>When did you first notice it?<input type="text" id="when"></label>
-      <label>Platform (e.g. Instagram)<input type="text" id="platform"></label>
-      <label>Usernames or links<textarea id="links"></textarea></label>
+      <ul class="care">
+        <li>Write in your own words. Simple words are perfect.</li>
+        <li>You don't have to fill everything. Leave a box empty if you are not sure.</li>
+        <li>It's okay if you don't remember every detail. Feeling confused right now is normal.</li>
+        <li>Your answers are not saved anywhere. Make your report before closing this page.</li>
+      </ul>
+      <label>What happened
+        <span class="hint">Tell it like you would tell a friend you trust. Short is okay.</span>
+        <span class="hint">Write only what you saw or what was said. You don't need to explain or defend yourself.</span>
+        <textarea id="what"></textarea>
+      </label>
+      <label>When did you first notice it?
+        <span class="hint">An exact date is great, but "last Monday evening" is also fine.</span>
+        <span class="hint">If it happened more than once, write the first time you remember.</span>
+        <input type="text" id="when">
+      </label>
+      <label>Platform (e.g. Instagram)
+        <span class="hint">Where did it happen? An app, a website, email, SMS or a phone call.</span>
+        <span class="hint">If it happened in more than one place, you can write them all.</span>
+        <input type="text" id="platform">
+      </label>
+      <label>Usernames or links
+        <span class="hint">Copy the profile name or link exactly. You don't need to reply to them. Just note it down.</span>
+        <span class="hint">Please don't contact or argue with them. Your safety comes first.</span>
+        <textarea id="links"></textarea>
+      </label>
       <button id="make-report">Make Evidence Report</button>
     </section>
 
     <section id="report-section">
       <h2>3. Evidence Report</h2>
+      <ul class="care">
+        <li>Read it once slowly. You can change your answers above and make it again.</li>
+        <li>Save it as a PDF and keep it somewhere safe that only you can open.</li>
+        <li>You have already done something brave by writing this down.</li>
+      </ul>
       <div id="report"></div>
       <button id="print-btn">Print / Save as PDF</button>
     </section>
 
     <section id="complaint-section">
       <h2>4. Complaint Draft</h2>
+      <ul class="care">
+        <li>This is only a starting draft. Edit anything so it sounds like you.</li>
+        <li>Take a short break before you send it if you need one.</li>
+        <li>You are doing the right thing by speaking up.</li>
+      </ul>
       <textarea id="complaint" rows="10"></textarea>
       <button id="copy-btn">Copy Draft</button>
     </section>
@@ -48,6 +104,7 @@
 
   <footer>
     <p>Generated at (device clock, not verified). Not legal advice.</p>
+    <p>Sakshya runs fully in your browser. Your files never leave your device.</p>
   </footer>
 
   <script src="hash.js"></script>
