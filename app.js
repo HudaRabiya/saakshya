@@ -145,9 +145,72 @@ document.getElementById("forget-btn").addEventListener("click", function () {
   fileList.textContent = "";
   reportBox.textContent = "";
   complaintBox.value = "";
+  document.getElementById("scam-text").value = "";
+  scamResult.textContent = "";
   ["what", "when", "platform", "links"].forEach(function (id) {
     document.getElementById(id).value = "";
   });
   document.getElementById("forget-msg").textContent =
     "Done! Everything is cleared. Sakshya kept nothing. Close this page and it is all gone.";
+});
+
+// 7. Scam Message Checker: simple rules, runs only on this device
+const scamRules = [
+  { sign: "Asks for OTP, PIN or password", why: "Banks and real companies never ask for your OTP, PIN or password.",
+    test: /\b(otp|pin|password|cvv)\b/i },
+  { sign: "Says your account will be blocked or suspended", why: "Scammers scare you so you act fast without thinking.",
+    test: /(block|blocked|suspend|suspended|deactivat|freeze|frozen|closed)/i },
+  { sign: "Pushes you to hurry", why: "Words like 'urgent' or 'today only' are used to rush you.",
+    test: /(urgent|immediately|right now|within 24|today only|last chance|act now|expire)/i },
+  { sign: "Prize, lottery or cashback you did not ask for", why: "If you did not enter, you did not win. Free money offers are a common trick.",
+    test: /(lottery|prize|winner|\bwon\b|cashback|reward|gift|lucky draw|jackpot)/i },
+  { sign: "Asks you to update KYC", why: "KYC update messages with links are a very common scam.",
+    test: /\bkyc\b/i },
+  { sign: "Asks you to pay a fee to get money", why: "You should never have to pay money to receive money.",
+    test: /(processing fee|registration fee|pay .*(fee|charge)|fee to (get|receive|claim)|tax to (get|receive|claim))/i },
+  { sign: "Asks you to scan a QR code or approve a UPI request to receive money", why: "Scanning a QR or entering a UPI PIN sends money out. It never brings money in.",
+    test: /(scan|qr code|upi|collect request|enter.*pin)/i },
+  { sign: "Has a link that is not secure or looks odd", why: "Links starting with http:// or with strange names can steal your details.",
+    test: /(http:\/\/|bit\.ly|tinyurl|\.xyz|\.top|\.click|\.info)/i },
+  { sign: "Asks you to install an app or share your screen", why: "Screen-sharing apps let a stranger see and control your phone.",
+    test: /(anydesk|teamviewer|quicksupport|screen share|install (this|the) app|download (this|the) app|\.apk)/i }
+];
+
+const scamResult = document.getElementById("scam-result");
+document.getElementById("scam-btn").addEventListener("click", function () {
+  const text = document.getElementById("scam-text").value;
+  scamResult.textContent = "";
+
+  if (text.trim() === "") {
+    addLine(scamResult, "Please paste a message first.");
+    return;
+  }
+
+  const found = scamRules.filter(function (rule) { return rule.test.test(text); });
+
+  const verdict = addLine(scamResult, "");
+  verdict.style.fontWeight = "700";
+  verdict.style.fontSize = "1.15rem";
+  if (found.length >= 2) {
+    verdict.textContent = "⚠️ " + found.length + " warning signs found. This looks like a scam. Do not click links, reply or share any codes.";
+    verdict.style.color = "#f87171";
+  } else if (found.length === 1) {
+    verdict.textContent = "⚠️ 1 warning sign found. Be careful. Check with the company directly using their official number.";
+    verdict.style.color = "#fbbf24";
+  } else {
+    verdict.textContent = "✅ No common scam signs found. Still be careful. This checker cannot catch every scam.";
+    verdict.style.color = "#34d399";
+  }
+
+  found.forEach(function (rule) {
+    const box = document.createElement("div");
+    box.className = "file-item";
+    const title = addLine(box, "🚩 " + rule.sign);
+    title.style.fontWeight = "700";
+    addLine(box, rule.why);
+    scamResult.appendChild(box);
+  });
+
+  const note = addLine(scamResult, "This is a helper, not a guarantee. If you lost money, call 1930 (see section 6).");
+  note.className = "hint";
 });
