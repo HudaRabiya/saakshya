@@ -1,4 +1,3 @@
-
 // app.js - makes the buttons work. Everything stays on this device.
 
 let fileResults = [];
@@ -117,4 +116,38 @@ function quickExit() {
 document.getElementById("quick-exit").addEventListener("click", quickExit);
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") quickExit();
+});
+
+// 5. Privacy Proof: shows if the internet is on or off (checked only on this device)
+const privacyBox = document.getElementById("privacy-section");
+const netStatus = document.getElementById("net-status");
+function showNetStatus() {
+  if (navigator.onLine) {
+    netStatus.textContent = "🌐 Internet is ON. Try switching it off: Sakshya will keep working.";
+    netStatus.style.color = "#fbbf24";
+    privacyBox.style.borderColor = "rgba(56, 189, 248, 0.25)";
+    privacyBox.style.boxShadow = "0 10px 30px rgba(0, 0, 0, 0.45)";
+  } else {
+    netStatus.textContent = "✅ Internet is OFF. Your files are only on this device. Nothing can be sent anywhere.";
+    netStatus.style.color = "#34d399";
+    privacyBox.style.borderColor = "#34d399";
+    privacyBox.style.boxShadow = "0 0 30px rgba(52, 211, 153, 0.6)";
+  }
+}
+window.addEventListener("online", showNetStatus);
+window.addEventListener("offline", showNetStatus);
+showNetStatus();
+
+// 6. Forget Everything: clears the page. Sakshya never saved anything.
+document.getElementById("forget-btn").addEventListener("click", function () {
+  fileResults = [];
+  fileInput.value = "";
+  fileList.textContent = "";
+  reportBox.textContent = "";
+  complaintBox.value = "";
+  ["what", "when", "platform", "links"].forEach(function (id) {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("forget-msg").textContent =
+    "Done! Everything is cleared. Sakshya kept nothing. Close this page and it is all gone.";
 });
