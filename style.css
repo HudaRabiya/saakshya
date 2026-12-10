@@ -1,4 +1,5 @@
 
+
 /* Sakshya - official, clean theme (navy menu, light content, one blue accent) */
 * { box-sizing: border-box; }
 
@@ -412,4 +413,19 @@ button { border-radius: 8px; font-size: 0.95rem; }
 @media print {
   .hash { background: #ffffff; border: none; padding: 0; }
   .disclaimer-bar { border: 2px solid #000000; color: #000000; }
+}
+/* ===== Overview banner: big words instead of the picture ===== */
+.overview .hero {
+  background-image: none;
+  background-color: var(--navy);
+  border-left: 6px solid var(--blue);
+  padding: 34px 28px 28px;
+}
+.overview .hero h1 { font-size: 1.6rem; color: #5eead4; }
+.overview .tagline {
+  margin-top: 10px;
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
 }
