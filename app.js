@@ -123,12 +123,12 @@ const privacyBox = document.getElementById("privacy-section");
 const netStatus = document.getElementById("net-status");
 function showNetStatus() {
   if (navigator.onLine) {
-    netStatus.textContent = "🌐 Internet is ON. Try switching it off: Sakshya will keep working.";
+    netStatus.textContent = t("🌐 Internet is ON. Try switching it off: Sakshya will keep working.");
     netStatus.style.color = "#fbbf24";
     privacyBox.style.borderColor = "rgba(56, 189, 248, 0.25)";
     privacyBox.style.boxShadow = "0 10px 30px rgba(0, 0, 0, 0.45)";
   } else {
-    netStatus.textContent = "✅ Internet is OFF. Your files are only on this device. Nothing can be sent anywhere.";
+    netStatus.textContent = t("✅ Internet is OFF. Your files are only on this device. Nothing can be sent anywhere.");
     netStatus.style.color = "#34d399";
     privacyBox.style.borderColor = "#34d399";
     privacyBox.style.boxShadow = "0 0 30px rgba(52, 211, 153, 0.6)";
@@ -151,7 +151,7 @@ document.getElementById("forget-btn").addEventListener("click", function () {
     document.getElementById(id).value = "";
   });
   document.getElementById("forget-msg").textContent =
-    "Done! Everything is cleared. Sakshya kept nothing. Close this page and it is all gone.";
+    t("Done! Everything is cleared. Sakshya kept nothing. Close this page and it is all gone.");
 });
 
 // 7. Scam Message Checker: simple rules, runs only on this device

@@ -11,9 +11,13 @@
   <button id="quick-exit" title="Quick Exit (or press Esc)" style="position:fixed; top:14px; right:14px; z-index:9999; background:#dc2626; color:#fff; font-size:1.1rem; font-weight:800; padding:12px 18px; border:none; border-radius:999px; box-shadow:0 0 18px rgba(220,38,38,0.7); cursor:pointer; margin:0;">🚪 Quick Exit</button>
   <style>
     @media (max-width: 600px) { #quick-exit { top: auto !important; bottom: 16px !important; right: 16px !important; width: auto !important; } }
-    @media print { #quick-exit, #privacy-section, #scam-section { display: none !important; } }
+    @media print { #quick-exit, #lang-switch, #privacy-section, #scam-section { display: none !important; } }
   </style>
   <header class="hero">
+    <div id="lang-switch" style="position:relative; z-index:2; display:flex; justify-content:center; gap:10px; margin-bottom:18px;">
+      <button id="lang-en" style="margin:0; padding:10px 20px;">English</button>
+      <button id="lang-hi" style="margin:0; padding:10px 20px;">हिंदी</button>
+    </div>
     <div class="hero-shield" aria-hidden="true">🛡️</div>
     <p class="hero-kicker">Cyber Safety · Evidence Organiser</p>
     <h1>Sakshya</h1>
@@ -211,6 +215,7 @@
 
   <script src="hash.js"></script>
   <script src="templates.js"></script>
+  <script src="lang.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
