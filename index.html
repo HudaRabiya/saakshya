@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,211 +12,287 @@
   <button id="quick-exit" title="Quick Exit (or press Esc)" style="position:fixed; top:14px; right:14px; z-index:9999; background:#dc2626; color:#fff; font-size:1.1rem; font-weight:800; padding:12px 18px; border:none; border-radius:999px; box-shadow:0 0 18px rgba(220,38,38,0.7); cursor:pointer; margin:0;">🚪 Quick Exit</button>
   <style>
     @media (max-width: 600px) { #quick-exit { top: auto !important; bottom: 16px !important; right: 16px !important; width: auto !important; } }
-    @media print { #quick-exit, #lang-switch, #privacy-section, #scam-section { display: none !important; } }
+    @media print { #report-section { display: block !important; } }
+    @media print { #quick-exit, #lang-switch, #privacy-section, #scam-section, .sidebar, .info-panel, .topbar, #overview-section, #checklist-section, #help-section { display: none !important; } }
   </style>
-  <header class="hero">
-    <div id="lang-switch" style="position:relative; z-index:2; display:flex; justify-content:center; gap:10px; margin-bottom:18px;">
-      <button id="lang-en" style="margin:0; padding:10px 20px;">English</button>
-      <button id="lang-hi" style="margin:0; padding:10px 20px;">हिंदी</button>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="brand">🛡️ Sakshya</div>
+      <p class="brand-sub">Evidence organiser</p>
+      <p class="nav-group">Start</p>
+      <button class="nav-btn" data-target="overview-section">🏠 Overview</button>
+      <button class="nav-btn" data-target="checklist-section">🕒 First 10 minutes</button>
+      <button class="nav-btn" data-target="privacy-section">🔒 Privacy Proof</button>
+      <p class="nav-group">Evidence</p>
+      <button class="nav-btn" data-target="files-section">📁 Add files</button>
+      <button class="nav-btn" data-target="form-section">✏️ What happened</button>
+      <p class="nav-group">Prepare</p>
+      <button class="nav-btn" data-target="report-section">📄 Evidence report</button>
+      <button class="nav-btn" data-target="complaint-section">💬 Complaint draft</button>
+      <p class="nav-group">Safety</p>
+      <button class="nav-btn" data-target="scam-section">🔍 Scam checker</button>
+      <button class="nav-btn" data-target="help-section">📞 Get official help</button>
+      <p class="local-chip">🟢 Processing locally. No files leave this device.</p>
+    </nav>
+
+    <div class="content">
+      <div class="topbar">
+        <p id="page-title" class="page-title">🏠 Overview</p>
+        <div id="lang-switch">
+          <button id="lang-en">English</button>
+          <button id="lang-hi">हिंदी</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <main>
+          <section id="overview-section" class="overview">
+            <header class="hero">
+              <div class="hero-shield" aria-hidden="true">🛡️</div>
+              <p class="hero-kicker">Cyber Safety · Evidence Organiser</p>
+              <h1>Sakshya</h1>
+              <p class="tagline">Your Evidence. Your Privacy. Your Voice.</p>
+              <ul class="badges">
+                <li>🔒 Nothing is uploaded</li>
+                <li>🛡️ No login, no account</li>
+                <li>💻 Works only on your device</li>
+              </ul>
+            </header>
+            <div class="disclaimer">
+              <p class="disclaimer-title">⚠️ Please read first</p>
+              <p><strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.</p>
+              <p>Times shown are from your device clock and are not verified.</p>
+              <p>🚪 Need to hide this page fast? Tap <strong>Quick Exit</strong> or press <strong>Esc</strong>. For extra safety, use a private / incognito window.</p>
+            </div>
+            <div class="comfort">
+              <p class="comfort-big">Take a deep breath. You are not alone, and this is not your fault.</p>
+              <p>Whatever happened, you did nothing wrong by being online. We will go one small step at a time.</p>
+              <p>You can stop, take a break, and come back whenever you want. There is no rush.</p>
+              <p>If you are in danger right now, please contact your local emergency services or someone you trust first.</p>
+            </div>
+            <button class="nav-btn start-btn" data-target="checklist-section">Start: First 10 minutes →</button>
+          </section>
+
+        <section id="checklist-section" class="checklist">
+          <h2>🕒 First 10 minutes: Do and Don't</h2>
+          <p class="hint">Simple safety tips to help you right now. These are general tips, not legal advice.</p>
+          <h3>✅ Do</h3>
+          <ul>
+            <li>Take screenshots of the full screen, showing the username, date and link where you can.</li>
+            <li>Screen-record while scrolling through the harmful posts or profile, if you can.</li>
+            <li>Copy and note the profile link, username and post links.</li>
+            <li>Save the original files in one folder. Do not edit, crop, rename or compress them.</li>
+            <li>Tell a person you trust.</li>
+            <li>Report the content on the app or website too.</li>
+            <li>File a complaint on the National Cyber Crime Reporting Portal: <strong>cybercrime.gov.in</strong></li>
+            <li>If you lost money in a fraud, call the Cyber Crime Helpline <strong>1930</strong> as fast as you can.</li>
+            <li class="hint">Source: cybercrime.gov.in and PIB (Government of India). Checked on 10 Dec 2026.</li>
+          </ul>
+          <h3>❌ Don't</h3>
+          <ul>
+            <li>Do not delete the messages or the evidence.</li>
+            <li>Do not argue with or threaten the person.</li>
+            <li>Do not pay anyone who is blackmailing you without getting help first.</li>
+            <li>Do not forward the harmful content to friends "to show them". It spreads it.</li>
+          </ul>
+          <p class="warning">If you are in danger or feel unsafe, contact local police or emergency services now.</p>
+          <p class="warning">If the content involves a child: do not store, share or forward it. Report it to the authorities and tell a trusted adult straight away.</p>
+        </section>
+
+          <section id="privacy-section">
+            <h2>🔒 Privacy Proof</h2>
+            <ul class="care">
+              <li>Sakshya works even with the internet switched off. Try it: turn off Wi-Fi now.</li>
+              <li>When the internet is off, this box turns green. That shows nothing can be sent anywhere.</li>
+              <li>When you are finished, tap "Forget Everything" to clear this page.</li>
+            </ul>
+            <p id="net-status" class="net-status">Checking your internet...</p>
+            <button id="forget-btn">🧹 Forget Everything</button>
+            <p id="forget-msg" class="hint"></p>
+          </section>
+
+          <section id="files-section">
+            <h2>1. Add your files</h2>
+            <ul class="care">
+              <li>Add screenshots, photos, chats, emails or videos that show what happened.</li>
+              <li>Your files stay on this device. Nothing is sent anywhere.</li>
+              <li>Please keep the original files too. Do not delete them, even if they are painful to see.</li>
+              <li>If looking at them feels too heavy, ask someone you trust to sit with you.</li>
+              <li>For each file we make a "fingerprint" (SHA-256) so you can check later if the file was changed.</li>
+            </ul>
+            <input type="file" id="file-input" multiple>
+            <div id="file-list"></div>
+          </section>
+
+          <section id="form-section">
+            <h2>2. What happened?</h2>
+            <ul class="care">
+              <li>Write in your own words. Simple words are perfect.</li>
+              <li>You don't have to fill everything. Leave a box empty if you are not sure.</li>
+              <li>It's okay if you don't remember every detail. Feeling confused right now is normal.</li>
+              <li>Your answers are not saved anywhere. Make your report before closing this page.</li>
+            </ul>
+            <label>What happened
+              <span class="hint">Tell it like you would tell a friend you trust. Short is okay.</span>
+              <span class="hint">Write only what you saw or what was said. You don't need to explain or defend yourself.</span>
+              <textarea id="what"></textarea>
+            </label>
+            <label>When did you first notice it?
+              <span class="hint">An exact date is great, but "last Monday evening" is also fine.</span>
+              <span class="hint">If it happened more than once, write the first time you remember.</span>
+              <input type="text" id="when">
+            </label>
+            <label>Platform (e.g. Instagram)
+              <span class="hint">Where did it happen? An app, a website, email, SMS or a phone call.</span>
+              <span class="hint">If it happened in more than one place, you can write them all.</span>
+              <input type="text" id="platform">
+            </label>
+            <label>Usernames or links
+              <span class="hint">Copy the profile name or link exactly. You don't need to reply to them. Just note it down.</span>
+              <span class="hint">Please don't contact or argue with them. Your safety comes first.</span>
+              <textarea id="links"></textarea>
+            </label>
+            <button id="make-report">Make Evidence Report</button>
+          </section>
+
+          <section id="report-section">
+            <h2>3. Evidence Report</h2>
+            <ul class="care">
+              <li>Read it once slowly. You can change your answers above and make it again.</li>
+              <li>Save it as a PDF and keep it somewhere safe that only you can open.</li>
+              <li>You have already done something brave by writing this down.</li>
+            </ul>
+            <div id="report"></div>
+            <button id="print-btn">Print / Save as PDF</button>
+          </section>
+
+          <section id="complaint-section">
+            <h2>4. Complaint Draft</h2>
+            <ul class="care">
+              <li>This is only a starting draft. Edit anything so it sounds like you.</li>
+              <li>Take a short break before you send it if you need one.</li>
+              <li>You are doing the right thing by speaking up.</li>
+            </ul>
+            <textarea id="complaint" rows="10"></textarea>
+            <button id="copy-btn">Copy Draft</button>
+          </section>
+
+          <section id="scam-section">
+            <h2>5. 🔍 Scam Message Checker</h2>
+            <ul class="care">
+              <li>Got a strange SMS, WhatsApp or email? Paste it below to look for common scam signs.</li>
+              <li>This check happens only on your device. The message is not sent anywhere.</li>
+              <li>This is only a helper, not a guarantee. If you are unsure, do not click links or share any codes.</li>
+            </ul>
+            <label>Paste the message here
+              <span class="hint">Example (fictional): "Dear customer, your account will be blocked today. Update KYC now: http://bank-kyc-update.xyz"</span>
+              <textarea id="scam-text" rows="5"></textarea>
+            </label>
+            <button id="scam-btn">Check Message</button>
+            <div id="scam-result"></div>
+          </section>
+
+          <section id="help-section">
+            <details class="help-box">
+              <summary>
+                <span class="help-title">6. 📞 Get official help</span>
+                <span class="help-open">Tap to open ▼</span>
+              </summary>
+              <ul class="care">
+                <li>You do not have to do this alone. Tap a button to call or open the website.</li>
+                <li>If you lost money in a fraud, call 1930 and your bank as fast as you can.</li>
+                <li>If you are in danger right now, call 112 first.</li>
+              </ul>
+
+              <h3>🇮🇳 National help (all of India)</h3>
+              <div class="help-buttons">
+                <a class="help-btn" href="tel:1930">📞 1930 · Cyber Crime Helpline</a>
+                <a class="help-btn" href="tel:112">🚨 112 · Emergency (Police)</a>
+                <a class="help-btn" href="tel:181">👩 181 · Women Helpline (24x7)</a>
+                <a class="help-btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">🌐 cybercrime.gov.in · National Cyber Crime Portal</a>
+              </div>
+              <p class="hint">Sources: cybercrime.gov.in, 112.gov.in, PIB (Government of India). Checked on 10 Dec 2026.</p>
+
+              <h3>🏛️ Karnataka help</h3>
+              <div class="help-buttons">
+                <a class="help-btn" href="tel:1930">📞 1930 · Cyber Crime Helpline (works in Karnataka: Kannada, Hindi, English)</a>
+                <a class="help-btn" href="tel:112">🚨 112 · Karnataka Emergency</a>
+                <a class="help-btn" href="https://ksp.karnataka.gov.in" target="_blank" rel="noopener noreferrer">🌐 ksp.karnataka.gov.in · Karnataka State Police</a>
+              </div>
+              <p class="hint">Karnataka State Police website: Not verified (we could not open the site to check it). 1930 in Karnataka: news report, Deccan Herald. Checked on 10 Dec 2026.</p>
+
+              <h3>🏦 Bank fraud help</h3>
+              <div class="help-buttons">
+                <a class="help-btn" href="tel:18001111109">🏦 1800 11 1109 · SBI: report unauthorised transaction</a>
+                <a class="help-btn" href="tel:9449112211">📱 94491 12211 · SBI: report unauthorised transaction</a>
+                <a class="help-btn" href="tel:14448">📞 14448 · RBI Contact Centre</a>
+                <a class="help-btn" href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">🌐 cms.rbi.org.in · RBI Complaint Portal</a>
+              </div>
+              <ul class="care">
+                <li>Have an account in another bank? Call the number on the back of your card or on your bank's official website.</li>
+                <li>RBI asks you to complain to your bank first. Use the RBI portal if the bank does not help.</li>
+              </ul>
+              <p class="hint">Sources: sbi.bank.in (SBI Contact Us) and rbi.org.in (RBI FAQs). Checked on 10 Dec 2026.</p>
+            </details>
+          </section>
+        </main>
+
+        <aside class="info-panel">
+      <div class="info" data-for="overview-section">
+        <h3>💡 How Sakshya works</h3>
+        <p>Sakshya helps you collect and organise digital evidence. Everything runs inside your browser. Use the menu, one step at a time.</p>
+      </div>
+      <div class="info" data-for="checklist-section">
+        <h3>💡 About these tips</h3>
+        <p>These are general first steps that help keep evidence safe. They are not legal advice.</p>
+      </div>
+      <div class="info" data-for="privacy-section">
+        <h3>💡 How the privacy proof works</h3>
+        <p>Your browser tells the page if the internet is on or off. Sakshya keeps working with the internet off. "Forget Everything" clears the page. Nothing was saved anywhere.</p>
+      </div>
+      <div class="info" data-for="files-section">
+        <h3>💡 How the fingerprint works</h3>
+        <p>Each file is read only inside your browser. The Web Crypto API makes a SHA-256 fingerprint. If even one pixel changes, the fingerprint changes. A fingerprint does not prove who made a file or when.</p>
+      </div>
+      <div class="info" data-for="form-section">
+        <h3>💡 Where your answers go</h3>
+        <p>Your answers stay on this page only. They are not saved or sent. They are used to fill the evidence report and the complaint draft.</p>
+      </div>
+      <div class="info" data-for="report-section">
+        <h3>💡 About the report</h3>
+        <p>The report lists your answers and the fingerprint of each file. The time comes from your device clock and is not verified. Use "Print / Save as PDF" to keep a copy.</p>
+      </div>
+      <div class="info" data-for="complaint-section">
+        <h3>💡 About the draft</h3>
+        <p>The draft is made from your answers with a simple template. Edit it, then copy it into the official portal or an email.</p>
+      </div>
+      <div class="info" data-for="scam-section">
+        <h3>💡 How the checker works</h3>
+        <p>Simple rules look for common scam signs, like asking for an OTP or a KYC link. It runs only on your device. It can miss some scams.</p>
+      </div>
+      <div class="info" data-for="help-section">
+        <h3>💡 About these numbers</h3>
+        <p>Official numbers and websites, checked on 10 Dec 2026. Tapping a phone number opens the dialer on a phone.</p>
+      </div>
+        </aside>
+      </div>
+
+      <div class="disclaimer-bar">
+        <p><strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.</p>
+        <p>Times shown are from your device clock and are not verified.</p>
+      </div>
+
+      <footer>
+        <p>Generated at (device clock, not verified). Not legal advice.</p>
+        <p>Sakshya runs fully in your browser. Your files never leave your device.</p>
+      </footer>
     </div>
-    <div class="hero-shield" aria-hidden="true">🛡️</div>
-    <p class="hero-kicker">Cyber Safety · Evidence Organiser</p>
-    <h1>Sakshya</h1>
-    <p class="tagline">Your Evidence. Your Privacy. Your Voice.</p>
-    <ul class="badges">
-      <li>🔒 Nothing is uploaded</li>
-      <li>🛡️ No login, no account</li>
-      <li>💻 Works only on your device</li>
-    </ul>
-  </header>
-
-  <div class="disclaimer">
-    <p class="disclaimer-title">⚠️ Please read first</p>
-    <p><strong>Disclaimer:</strong> This tool helps you organise evidence for reporting. It is not legal advice. The report is not legally valid, certified or tamper-proof. Your files never leave your device.</p>
-    <p>Times shown are from your device clock and are not verified.</p>
-    <p>🚪 Need to hide this page fast? Tap <strong>Quick Exit</strong> or press <strong>Esc</strong>. For extra safety, use a private / incognito window.</p>
   </div>
-
-  <div class="comfort">
-    <p class="comfort-big">Take a deep breath. You are not alone, and this is not your fault.</p>
-    <p>Whatever happened, you did nothing wrong by being online. We will go one small step at a time.</p>
-    <p>You can stop, take a break, and come back whenever you want. There is no rush.</p>
-    <p>If you are in danger right now, please contact your local emergency services or someone you trust first.</p>
-  </div>
-
-  <main>
-    <section id="privacy-section">
-      <h2>🔒 Privacy Proof</h2>
-      <ul class="care">
-        <li>Sakshya works even with the internet switched off. Try it: turn off Wi-Fi now.</li>
-        <li>When the internet is off, this box turns green. That shows nothing can be sent anywhere.</li>
-        <li>When you are finished, tap "Forget Everything" to clear this page.</li>
-      </ul>
-      <p id="net-status" class="net-status">Checking your internet...</p>
-      <button id="forget-btn">🧹 Forget Everything</button>
-      <p id="forget-msg" class="hint"></p>
-    </section>
-
-  <section id="checklist-section" class="checklist">
-    <h2>🕒 First 10 minutes: Do and Don't</h2>
-    <p class="hint">Simple safety tips to help you right now. These are general tips, not legal advice.</p>
-    <h3>✅ Do</h3>
-    <ul>
-      <li>Take screenshots of the full screen, showing the username, date and link where you can.</li>
-      <li>Screen-record while scrolling through the harmful posts or profile, if you can.</li>
-      <li>Copy and note the profile link, username and post links.</li>
-      <li>Save the original files in one folder. Do not edit, crop, rename or compress them.</li>
-      <li>Tell a person you trust.</li>
-      <li>Report the content on the app or website too.</li>
-      <li>File a complaint on the National Cyber Crime Reporting Portal: <strong>cybercrime.gov.in</strong></li>
-      <li>If you lost money in a fraud, call the Cyber Crime Helpline <strong>1930</strong> as fast as you can.</li>
-      <li class="hint">Source: cybercrime.gov.in and PIB (Government of India). Checked on 10 Dec 2026.</li>
-    </ul>
-    <h3>❌ Don't</h3>
-    <ul>
-      <li>Do not delete the messages or the evidence.</li>
-      <li>Do not argue with or threaten the person.</li>
-      <li>Do not pay anyone who is blackmailing you without getting help first.</li>
-      <li>Do not forward the harmful content to friends "to show them". It spreads it.</li>
-    </ul>
-    <p class="warning">If you are in danger or feel unsafe, contact local police or emergency services now.</p>
-    <p class="warning">If the content involves a child: do not store, share or forward it. Report it to the authorities and tell a trusted adult straight away.</p>
-  </section>
-
-    <section id="files-section">
-      <h2>1. Add your files</h2>
-      <ul class="care">
-        <li>Add screenshots, photos, chats, emails or videos that show what happened.</li>
-        <li>Your files stay on this device. Nothing is sent anywhere.</li>
-        <li>Please keep the original files too. Do not delete them, even if they are painful to see.</li>
-        <li>If looking at them feels too heavy, ask someone you trust to sit with you.</li>
-        <li>For each file we make a "fingerprint" (SHA-256) so you can check later if the file was changed.</li>
-      </ul>
-      <input type="file" id="file-input" multiple>
-      <div id="file-list"></div>
-    </section>
-
-    <section id="form-section">
-      <h2>2. What happened?</h2>
-      <ul class="care">
-        <li>Write in your own words. Simple words are perfect.</li>
-        <li>You don't have to fill everything. Leave a box empty if you are not sure.</li>
-        <li>It's okay if you don't remember every detail. Feeling confused right now is normal.</li>
-        <li>Your answers are not saved anywhere. Make your report before closing this page.</li>
-      </ul>
-      <label>What happened
-        <span class="hint">Tell it like you would tell a friend you trust. Short is okay.</span>
-        <span class="hint">Write only what you saw or what was said. You don't need to explain or defend yourself.</span>
-        <textarea id="what"></textarea>
-      </label>
-      <label>When did you first notice it?
-        <span class="hint">An exact date is great, but "last Monday evening" is also fine.</span>
-        <span class="hint">If it happened more than once, write the first time you remember.</span>
-        <input type="text" id="when">
-      </label>
-      <label>Platform (e.g. Instagram)
-        <span class="hint">Where did it happen? An app, a website, email, SMS or a phone call.</span>
-        <span class="hint">If it happened in more than one place, you can write them all.</span>
-        <input type="text" id="platform">
-      </label>
-      <label>Usernames or links
-        <span class="hint">Copy the profile name or link exactly. You don't need to reply to them. Just note it down.</span>
-        <span class="hint">Please don't contact or argue with them. Your safety comes first.</span>
-        <textarea id="links"></textarea>
-      </label>
-      <button id="make-report">Make Evidence Report</button>
-    </section>
-
-    <section id="report-section">
-      <h2>3. Evidence Report</h2>
-      <ul class="care">
-        <li>Read it once slowly. You can change your answers above and make it again.</li>
-        <li>Save it as a PDF and keep it somewhere safe that only you can open.</li>
-        <li>You have already done something brave by writing this down.</li>
-      </ul>
-      <div id="report"></div>
-      <button id="print-btn">Print / Save as PDF</button>
-    </section>
-
-    <section id="complaint-section">
-      <h2>4. Complaint Draft</h2>
-      <ul class="care">
-        <li>This is only a starting draft. Edit anything so it sounds like you.</li>
-        <li>Take a short break before you send it if you need one.</li>
-        <li>You are doing the right thing by speaking up.</li>
-      </ul>
-      <textarea id="complaint" rows="10"></textarea>
-      <button id="copy-btn">Copy Draft</button>
-    </section>
-
-    <section id="scam-section">
-      <h2>5. 🔍 Scam Message Checker</h2>
-      <ul class="care">
-        <li>Got a strange SMS, WhatsApp or email? Paste it below to look for common scam signs.</li>
-        <li>This check happens only on your device. The message is not sent anywhere.</li>
-        <li>This is only a helper, not a guarantee. If you are unsure, do not click links or share any codes.</li>
-      </ul>
-      <label>Paste the message here
-        <span class="hint">Example (fictional): "Dear customer, your account will be blocked today. Update KYC now: http://bank-kyc-update.xyz"</span>
-        <textarea id="scam-text" rows="5"></textarea>
-      </label>
-      <button id="scam-btn">Check Message</button>
-      <div id="scam-result"></div>
-    </section>
-
-    <section id="help-section">
-      <details class="help-box">
-        <summary>
-          <span class="help-title">6. 📞 Get official help</span>
-          <span class="help-open">Tap to open ▼</span>
-        </summary>
-        <ul class="care">
-          <li>You do not have to do this alone. Tap a button to call or open the website.</li>
-          <li>If you lost money in a fraud, call 1930 and your bank as fast as you can.</li>
-          <li>If you are in danger right now, call 112 first.</li>
-        </ul>
-
-        <h3>🇮🇳 National help (all of India)</h3>
-        <div class="help-buttons">
-          <a class="help-btn" href="tel:1930">📞 1930 · Cyber Crime Helpline</a>
-          <a class="help-btn" href="tel:112">🚨 112 · Emergency (Police)</a>
-          <a class="help-btn" href="tel:181">👩 181 · Women Helpline (24x7)</a>
-          <a class="help-btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">🌐 cybercrime.gov.in · National Cyber Crime Portal</a>
-        </div>
-        <p class="hint">Sources: cybercrime.gov.in, 112.gov.in, PIB (Government of India). Checked on 10 Dec 2026.</p>
-
-        <h3>🏛️ Karnataka help</h3>
-        <div class="help-buttons">
-          <a class="help-btn" href="tel:1930">📞 1930 · Cyber Crime Helpline (works in Karnataka: Kannada, Hindi, English)</a>
-          <a class="help-btn" href="tel:112">🚨 112 · Karnataka Emergency</a>
-          <a class="help-btn" href="https://ksp.karnataka.gov.in" target="_blank" rel="noopener noreferrer">🌐 ksp.karnataka.gov.in · Karnataka State Police</a>
-        </div>
-        <p class="hint">Karnataka State Police website: Not verified (we could not open the site to check it). 1930 in Karnataka: news report, Deccan Herald. Checked on 10 Dec 2026.</p>
-
-        <h3>🏦 Bank fraud help</h3>
-        <div class="help-buttons">
-          <a class="help-btn" href="tel:18001111109">🏦 1800 11 1109 · SBI: report unauthorised transaction</a>
-          <a class="help-btn" href="tel:9449112211">📱 94491 12211 · SBI: report unauthorised transaction</a>
-          <a class="help-btn" href="tel:14448">📞 14448 · RBI Contact Centre</a>
-          <a class="help-btn" href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">🌐 cms.rbi.org.in · RBI Complaint Portal</a>
-        </div>
-        <ul class="care">
-          <li>Have an account in another bank? Call the number on the back of your card or on your bank's official website.</li>
-          <li>RBI asks you to complain to your bank first. Use the RBI portal if the bank does not help.</li>
-        </ul>
-        <p class="hint">Sources: sbi.bank.in (SBI Contact Us) and rbi.org.in (RBI FAQs). Checked on 10 Dec 2026.</p>
-      </details>
-    </section>
-  </main>
-
-  <footer>
-    <p>Generated at (device clock, not verified). Not legal advice.</p>
-    <p>Sakshya runs fully in your browser. Your files never leave your device.</p>
-  </footer>
 
   <script src="hash.js"></script>
   <script src="templates.js"></script>
   <script src="lang.js"></script>
   <script src="app.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

@@ -1,6 +1,41 @@
+
 // lang.js - English / Hindi switch. Works fully offline on this device.
 
 const HINDI = {
+  "🛡️ Sakshya": "🛡️ साक्ष्य",
+  "Evidence organiser": "सबूत व्यवस्थित करने का साधन",
+  "Start": "शुरुआत",
+  "Evidence": "सबूत",
+  "Prepare": "तैयारी",
+  "Safety": "सुरक्षा",
+  "🏠 Overview": "🏠 परिचय",
+  "🕒 First 10 minutes": "🕒 पहले 10 मिनट",
+  "📁 Add files": "📁 फ़ाइलें जोड़ें",
+  "✏️ What happened": "✏️ क्या हुआ",
+  "📄 Evidence report": "📄 सबूत रिपोर्ट",
+  "💬 Complaint draft": "💬 शिकायत का ड्राफ़्ट",
+  "🔍 Scam checker": "🔍 स्कैम चेकर",
+  "📞 Get official help": "📞 सरकारी मदद",
+  "🟢 Processing locally. No files leave this device.": "🟢 सब कुछ इसी डिवाइस पर। कोई फ़ाइल बाहर नहीं जाती।",
+  "Start: First 10 minutes →": "शुरू करें: पहले 10 मिनट →",
+  "💡 How Sakshya works": "💡 साक्ष्य कैसे काम करता है",
+  "Sakshya helps you collect and organise digital evidence. Everything runs inside your browser. Use the menu, one step at a time.": "साक्ष्य आपको डिजिटल सबूत इकट्ठा और व्यवस्थित करने में मदद करता है। सब कुछ आपके ब्राउज़र में ही चलता है। मेन्यू से एक-एक कदम चलें।",
+  "💡 About these tips": "💡 इन सुझावों के बारे में",
+  "These are general first steps that help keep evidence safe. They are not legal advice.": "ये सबूत सुरक्षित रखने के सामान्य पहले कदम हैं। ये कानूनी सलाह नहीं हैं।",
+  "💡 How the privacy proof works": "💡 निजता का सबूत कैसे काम करता है",
+  "Your browser tells the page if the internet is on or off. Sakshya keeps working with the internet off. \"Forget Everything\" clears the page. Nothing was saved anywhere.": "आपका ब्राउज़र पेज को बताता है कि इंटरनेट चालू है या बंद। इंटरनेट बंद होने पर भी साक्ष्य चलता रहता है। \"सब कुछ भूल जाएँ\" पेज साफ़ कर देता है। कुछ भी कहीं सेव नहीं हुआ था।",
+  "💡 How the fingerprint works": "💡 फ़िंगरप्रिंट कैसे काम करता है",
+  "Each file is read only inside your browser. The Web Crypto API makes a SHA-256 fingerprint. If even one pixel changes, the fingerprint changes. A fingerprint does not prove who made a file or when.": "हर फ़ाइल सिर्फ़ आपके ब्राउज़र के अंदर पढ़ी जाती है। Web Crypto API एक SHA-256 फ़िंगरप्रिंट बनाता है। एक पिक्सेल भी बदले तो फ़िंगरप्रिंट बदल जाता है। फ़िंगरप्रिंट यह साबित नहीं करता कि फ़ाइल किसने या कब बनाई।",
+  "💡 Where your answers go": "💡 आपके जवाब कहाँ जाते हैं",
+  "Your answers stay on this page only. They are not saved or sent. They are used to fill the evidence report and the complaint draft.": "आपके जवाब सिर्फ़ इसी पेज पर रहते हैं। वे न सेव होते हैं, न भेजे जाते हैं। उनसे सबूत रिपोर्ट और शिकायत का ड्राफ़्ट भरा जाता है।",
+  "💡 About the report": "💡 रिपोर्ट के बारे में",
+  "The report lists your answers and the fingerprint of each file. The time comes from your device clock and is not verified. Use \"Print / Save as PDF\" to keep a copy.": "रिपोर्ट में आपके जवाब और हर फ़ाइल का फ़िंगरप्रिंट होता है। समय आपके डिवाइस की घड़ी से है और सत्यापित नहीं है। कॉपी रखने के लिए \"प्रिंट / PDF में सेव करें\" इस्तेमाल करें।",
+  "💡 About the draft": "💡 ड्राफ़्ट के बारे में",
+  "The draft is made from your answers with a simple template. Edit it, then copy it into the official portal or an email.": "ड्राफ़्ट आपके जवाबों से एक आसान टेम्पलेट द्वारा बनता है। इसे बदलें, फिर सरकारी पोर्टल या ईमेल में कॉपी करें।",
+  "💡 How the checker works": "💡 चेकर कैसे काम करता है",
+  "Simple rules look for common scam signs, like asking for an OTP or a KYC link. It runs only on your device. It can miss some scams.": "आसान नियम आम स्कैम संकेत ढूँढते हैं, जैसे OTP माँगना या KYC लिंक। यह सिर्फ़ आपके डिवाइस पर चलता है। यह कुछ स्कैम पकड़ने से चूक सकता है।",
+  "💡 About these numbers": "💡 इन नंबरों के बारे में",
+  "Official numbers and websites, checked on 10 Dec 2026. Tapping a phone number opens the dialer on a phone.": "सरकारी नंबर और वेबसाइटें, 10 दिसंबर 2026 को जाँची गईं। फ़ोन पर नंबर दबाने से डायलर खुलता है।",
   "🚪 Quick Exit": "🚪 तुरंत बाहर निकलें",
   "Cyber Safety · Evidence Organiser": "साइबर सुरक्षा · सबूत व्यवस्थित करने का साधन",
   "Your Evidence. Your Privacy. Your Voice.": "आपका सबूत। आपकी निजता। आपकी आवाज़।",
@@ -136,7 +171,7 @@ function collectText(node) {
   if (node.nodeType !== 1) return;
   // Do not touch user text, results or code
   if (["SCRIPT", "STYLE", "TEXTAREA", "INPUT"].includes(node.tagName)) return;
-  if (["report", "file-list", "scam-result", "net-status", "forget-msg"].includes(node.id)) return;
+  if (["report", "file-list", "scam-result", "net-status", "forget-msg", "page-title"].includes(node.id)) return;
   node.childNodes.forEach(collectText);
 }
 
@@ -151,6 +186,7 @@ function setLang(lang) {
   document.getElementById("lang-en").style.opacity = lang === "en" ? "1" : "0.55";
   document.getElementById("lang-hi").style.opacity = lang === "hi" ? "1" : "0.55";
   if (typeof showNetStatus === "function") showNetStatus();
+  if (typeof refreshPageTitle === "function") refreshPageTitle();
   const forgetMsg = document.getElementById("forget-msg");
   if (forgetMsg && forgetMsg.textContent) forgetMsg.textContent = t("Done! Everything is cleared. Sakshya kept nothing. Close this page and it is all gone.");
 }
